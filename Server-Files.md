@@ -1,5 +1,3 @@
-Pages will be listed alphabetically, and include a brief description of their purpose and other relevant information. Files not included aren't relevant to the function of the server, and can be ignored.
-
 Directory:
 
 [chart_data.php](#chart_dataphp)
