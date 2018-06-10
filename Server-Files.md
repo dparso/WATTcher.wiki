@@ -2,7 +2,7 @@ Directory:
 
 [chart_data.php](#chart_dataphp)
 
-[charts](#charts)
+[charts/](#charts)
 
 [connected.php](#connectedphp)
 
@@ -22,11 +22,11 @@ Directory:
 
 [my_devices.php](#my_devicesphp)
 
-[old_files](#old_files)
+[old_files/](#old_files)
 
 [output.txt](#outputtxt)
 
-[software](#software)
+[software/](#software)
 
 [sqlconnect.php](#sqlconnectphp)
 
@@ -44,7 +44,7 @@ This page also serves another very imporant function. Attempting to render milli
 Following these, the file will skip a data point if it is not significantly different from the last (this is interpreted as 5 Watts here, but can be modified), and is not a multiple of 20 (not its value, but its index in the overall collection of data). What this means is that if all data points were equal, only 1/20th would be shown. In addition to that, any data points that have significant change are shown. You can tweak these values to get different results. The fewer data points shown severely improves render time, but skews the shape of the graph (particularly, skipping more data points disproportionately reduces the appearance of plateaus, like when the device is off). The current configuration of 5 Watt threshold and every 20th seems to work fine.
 
 
-# charts
+# charts/
 This is the directory provided by the FusionCharts starter kit. As stated, the only file we interact with here is `charts/js/app.js`. This is the file directly responsible for getting the data we want displayed. This is where we can customize the chart. A few ways in particular:
 * **Refreshing.** You'll see that the Ajax call is wrapped in a `function loadChart()`. This is so that we can add things to the end of the function, such as a `setTimeout` call to the function itself. Uncomment this line in the file if you want the chart to automatically refresh every x milliseconds. Beware of setting this too low; if the refresh rate is faster than the render time (which can be quite high for large amounts of data), the chart will never render. Chrome seems to do a good job of refreshing the chart without a flicker.
 * **Changing chart attributes.** You may want to customize the appearance of the chart itself. You can do this by adding/modifying fields in the `chartProperties` array. For example, `"animation: "0"` tells the chart not to draw out the chart each time. Setting this to "1" creates the animation. There are hundreds of fields that can be changed. See [here](https://www.fusioncharts.com/dev/api/fusioncharts/fusioncharts-properties) and [here](https://www.fusioncharts.com/dev/maps/attribute-reference) for lots of examples.
@@ -79,7 +79,7 @@ The bustling center of website activity. This is where things happen. This page 
 
 One of the important tasks here is keeping track of the user's choice of sensor name and time interval. When a user makes a choice (these dropdown tables are defined in [tables.php](#tablesphp)), it's submitted with the GET method. These choices are then stored within the current PHP session. [chart_data.php](#chart_dataphp) then retrieves these session values and chooses which device/time interval to use when rendering data.
 
-# old_files
+# old_files/
 This folder contains some old versions of HTML pages and scripts. Nothing particularly relevant, but kept just in case.
 
 # output.txt
@@ -89,7 +89,7 @@ As a result of the rudimentary socket code, we also get a PHP warning in the out
 
 Note that it's also worth clearing this file every once in a while, as it's a log, so it stores all previous entries and can get quite large.
 
-# software
+# software/
 This folder has its own section [here](/dparso/WATTcher/wiki#wattcher-control).
 
 # sqlconnect.php
