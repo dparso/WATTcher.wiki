@@ -8,16 +8,16 @@ This is the center of operation of Pi files. The only files that really need to 
 This is just a short intermediate script that runs the [addDevice](#adddevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website).
 
 ## clientFlag.txt
-This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like [readdata.sh](#readdatash) and [fastCheck.sh](#fastChecksh) to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
+This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like [readdata.sh](#readdatash) and [fastCheck.sh](#fastchecksh) to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
 
 ## clientmode.sh
-One of the two mode-switching scripts. Effectively, the only thing distinguishing which mode the Pi is in is which version of `/etc/rc.local` it’s running (whether or not `hostapd` is started). `clientmode.sh` first writes an entry to the `wpa_supplicant` file, if applicable, then overwrites the current version of `rc.local`, creates the file `clientFlag.txt`, saves the current `wpa_supplicant.conf`, and reboots the Pi. We’d love to be able to do this without rebooting, as the Raspberry Pi Zero has a long reboot (30 seconds - 1 minute).
+One of the two mode-switching scripts. Effectively, the only thing distinguishing which mode the Pi is in is which version of [/etc/rc.local](#rclocal) it’s running (whether or not `hostapd` is started). `clientmode.sh` first writes an entry to the [wpa_supplicant.conf](#wpa_supplicantconf) file, if applicable, then overwrites the current version of `rc.local`, creates the file [clientFlag.txt](#clientflagtxt), saves the current `wpa_supplicant.conf`, and reboots the Pi. We’d love to be able to do this without rebooting, as the Raspberry Pi Zero has a long reboot (30 seconds - 1 minute).
 
 ## command_num.txt
 This file holds a single number that represents the number of the latest command it executed. Any command with equal or lower number will not be executed.
 
 ## command.php
-This script gets the contents of the server’s [command.txt](#../wiki/Server-Files/commandtxt), and parses it line by line for viable commands. It executes a command if and only if its number is greater than the contents of `command_num.txt`, and the target is either the Pi’s ID number (defined in [id_number.txt](#id_numbertxt)) or *. It then executes the command immediately, and updates `command_num.txt` to the number of that command. These commands are all executed as root to ensure we have full control.
+This script gets the contents of the server’s [command.txt](../wiki/Server-Files/commandtxt), and parses it line by line for viable commands. It executes a command if and only if its number is greater than the contents of `command_num.txt`, and the target is either the Pi’s ID number (defined in [id_number.txt](#id_numbertxt)) or *. It then executes the command immediately, and updates `command_num.txt` to the number of that command. These commands are all executed as root to ensure we have full control.
 
 ## connect.php
 Sends data to server sockets. Reads file line by line, uploading each individually to the socket at port 8089 of turing.bowdoin.edu. It then wipes the file.
