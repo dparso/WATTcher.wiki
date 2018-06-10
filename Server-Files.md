@@ -42,5 +42,8 @@ One of the most important server files. Provides socket control in order to rece
 See [monitor_output.php](#monitor_outputphp).
 
 # monitor_output.php
-Hello
+This script runs in the background, periodically (once per 5 minutes) submitting SQL queries to check for active devices. An _active_ sensor is one that has reported data in the last 5 minutes. The file maintains a map of devices and their status, and sends an email to the target recipient when a status changes. This is a way of keeping track of potential problems (unexpected changes in status) and general awareness over deployed WATTchers.
+
+# my_devices.php
+## hello
 
