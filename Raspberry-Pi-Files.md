@@ -5,10 +5,10 @@ A note on network configuration: the Pi is very customizable. There are thousand
 This is the center of operation of Pi files. The only files that really need to be in this directory are those relating to its Apache webpage, like `index.php`. The rest are important files kept here for the sake of consolidation.
 
 ## addNode.sh
-This is just a short intermediate script that runs the [addDevice](#adddevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website). The output of `addDevice` is stored in [result.txt](#resulttxt), which is very important for the setup phase.
+This is just a short intermediate script that runs the [addDevice](#adddevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website).
 
 ## clientFlag.txt
-This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like `readdata.sh` and `fastCheck.sh` to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
+This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like [readdata.sh](#readdatash) and [fastCheck.sh](#fastChecksh) to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
 
 ## clientmode.sh
 One of the two mode-switching scripts. Effectively, the only thing distinguishing which mode the Pi is in is which version of `/etc/rc.local` it’s running (whether or not `hostapd` is started). `clientmode.sh` first writes an entry to the `wpa_supplicant` file, if applicable, then overwrites the current version of `rc.local`, creates the file `clientFlag.txt`, saves the current `wpa_supplicant.conf`, and reboots the Pi. We’d love to be able to do this without rebooting, as the Raspberry Pi Zero has a long reboot (30 seconds - 1 minute).
