@@ -3,4 +3,4 @@ Welcome to the WATTcher wiki!
 This repository contains important files related to the WATTcher project. Currently, these are all server-side files, not Pi files. Still, this Wiki details these files [here](https://github.com/dparso/WATTcher/wiki/Raspberry-Pi-Files).
 
 # WATTcher Control
-The server acts as a control center for WATTchers. The files in software/ are the ones used by Pi's.
+The server acts as a control center for WATTchers. The files in software/ are the ones used by Pi's. Each Pi has a script in its cron file that `curl`'s 
