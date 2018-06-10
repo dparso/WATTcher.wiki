@@ -45,5 +45,19 @@ See [monitor_output.php](#monitor_outputphp).
 This script runs in the background, periodically (once per 5 minutes) submitting SQL queries to check for active devices. An _active_ sensor is one that has reported data in the last 5 minutes. The file maintains a map of devices and their status, and sends an email to the target recipient when a status changes. This is a way of keeping track of potential problems (unexpected changes in status) and general awareness over deployed WATTchers.
 
 # my_devices.php
-## hello
+The bustling center of website activity. This is where things happen. This page is responsible for two main tasks: show all sensors that have readings, and show the chart for the selected device. This is done by use of external files [tables.php](#tablesphp) and the FusionCharts folder [charts](#charts) It also supports name changing of sensors. This is accomplished by the first PHP block of the file, which just updates/inserts an entry in the SQL table Labels. P.S. Don't worry about all those JavaScript functions at the bottom. A result of experimentation. None of them are used.
+
+One of the important tasks here is keeping track of the user's choice of sensor name and time interval. When a user makes a choice (these dropdown tables are defined in [tables.php](#tablesphp)), it's submitted with the GET method. These choices are then stored within the current PHP session. [chart_data.php](#chart_dataphp) then retrieves these session values and chooses which device/time interval to use when rendering data.
+
+# old_files
+This folder contains some old versions of HTML pages and scripts. Nothing particularly relevant, but kept just in case.
+
+# output.txt
+This text file is where you can find the output of the [listen.php](#listenphp) script. For easy monitoring, you can use the command `$tail -f output.txt`. This will show you the last 10 entries in the file at any time, and update whenever a new entry is received from a WATTcher. Each output will show how many entries were stored (more information can be added by printing different information from `listen.php`). You'll see `data frequency / upload rate` entries stored. For example, the frequency is, by default, 1 Hz (1 reading per second, or 60 per minute), and the upload rate 1 minute. So you see 59 or 60 entries usually. If you see a big number like 5400, don't worry. This means the WATTcher wasn't able to establish a connection recently, so it backlogged its batches until it could. It then uploads all of its data at once (see [these files](#Raspberry-Pi-Files) for how/why this happens.
+
+As a result of the rudimentary socket code, we also get a PHP warning in the output, saying that the connection was reset by peer. This isn't an error. What's happening is that the script `listen.php` is opening its socket and connecting to a peer (a WATTcher), and then the WATTcher closes the connection when it's done. This prompts the script to see that it no longer has a connection, and reset for a new one. This can probably be avoided by cleaning up the code in `listen.php`.
+
+Note that it's also worth clearing this file every once in a while, as it's a log, so it stores all previous entries and can get quite large.
+
+# software
 
