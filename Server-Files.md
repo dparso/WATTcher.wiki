@@ -1,6 +1,7 @@
 Pages will be listed alphabetically, and include a brief description of their purpose and other relevant information.
 
 Directory:
+
 [chart_data.php](#chart_dataphp)
 
 # chart_data.php
@@ -19,7 +20,8 @@ This is the directory provided by the FusionCharts starter kit. As stated, the o
 * **Changing chart attributes.** You may want to customize the appearance of the chart itself. You can do this by adding/modifying fields in the `chartProperties` array. For example, `"animation: "0"` tells the chart not to draw out the chart each time. Setting this to "1" creates the animation. There are hundreds of fields that can be changed. See [here](https://www.fusioncharts.com/dev/api/fusioncharts/fusioncharts-properties) and [here](https://www.fusioncharts.com/dev/maps/attribute-reference) for lots of examples.
 ***
 
-
+# connected.php
+This file is under construction. The hope is that 
 
 
 # index.html
