@@ -27,4 +27,8 @@ This file is under construction. The hope is that we can merge the setup page of
 # index.html
 This is the home page of the website. All the html pages use a template from `https://www.w3schools.com/w3css/w3css_templates.asp`. This page doesn't perform any significant functions other than directing users to the setup and device pages.
 
-# 
+# data.txt
+The intermediate file for data entering the server. Lines of data are appended here by [listen.php](#listenphp), and read/removed by [sqlconnect.php](#sqlconnectphp).
+
+# device_setup.php
+One of the main website pages; users are directed here from the [home page](#indexhtml)
