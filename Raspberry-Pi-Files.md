@@ -1,11 +1,11 @@
-A note on network configuration: the Pi is very configurable. There are thousands of options and configurations, especially when it comes to network configuration. There are several files that are key to maintaining proper network behaviour. These are:
+A note on network configuration: the Pi is very customizable. There are thousands of options and configurations, especially when it comes to network configuration. There are several files that are key to maintaining proper network behaviour. These are:
 `/usr/local/bin/hostapdstart`, `/etc/network/interfaces`, `/etc/hostapd.conf`, and `/etc/dnsmasq.conf`. These all work together in a very fragile manner to get the desired network behaviour like allowing connections in Host Mode and then being able to connect to external networks in Client Mode. The precise configuration of these files is exactly what stops me from being able to easily switch modes without a reboot. A lot of work goes on behind the scenes in a reboot that make things work after an rc.local file switch that I’m not able to replicate without rebooting. The point is, changing any of these files can have drastic effects on the cooperation of all of them, and ruin the network configuration of the Pi. Modify them at your own risk. You have been warned.
 
 # /var/www/html
 This is the center of operation of Pi files. The only files that really need to be in this directory are those relating to its Apache webpage, like `index.php`. The rest are important files kept here for the sake of consolidation.
 
 ## addNode.sh
-This is just a short intermediate script that runs the [addDevice](#python-openzwave/meter-read/addDevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website). The output of `addDevice` is stored in [result.txt](#var/www/html/result.txt), which is very important for the setup phase.
+This is just a short intermediate script that runs the [addDevice](#adddevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website). The output of `addDevice` is stored in [result.txt](#result.txt), which is very important for the setup phase.
 
 ## clientFlag.txt
 This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like `readdata.sh` and `fastCheck.sh` to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
