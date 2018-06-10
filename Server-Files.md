@@ -3,21 +3,37 @@ Pages will be listed alphabetically, and include a brief description of their pu
 Directory:
 
 [chart_data.php](#chart_dataphp)
+
 [charts](#charts)
+
 [connected.php](#connectedphp)
+
 [data.txt](#datatxt)
+
 [device_setup.php](#device_setupphp)
+
 [edit_device.php](#edit_devicephp)
+
 [index.html](#indexhtml)
+
 [listen.php](#listenphp)
+
 [monitor_status.txt](#monitor_statustxt)
+
 [monitor_output.php](#monitor_outputphp)
+
 [my_devices.php](#my_devicesphp)
+
 [old_files](#old_files)
+
 [output.txt](#outputtxt)
+
 [software](#software)
+
 [sqlconnect.php](#sqlconnectphp)
+
 [support.html](#supporthtml)
+
 [tables.php](#tablesphp)
 
 # chart_data.php
