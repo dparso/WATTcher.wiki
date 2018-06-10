@@ -92,7 +92,7 @@ An old file that stores the serial number of the Pi (or SD card… either way, i
 Careful changing anything here. This file configures the hostapd service, which handles user connections in Host Mode. These configurations are very precise, and very easy to mess up. You can arbitrarily change the values of `ssid` and `wpa_passphrase`, which are just the network name and password, respectively. I wouldn’t recommend changing anything else unless you really know what you’re doing.
 
 ## id_number.txt
-This file contains the aforementioned predefined ID number. This is used when uploading data in order to give the right label to a sensor (if the sensor is #3, and the contents of [id_number.txt](#id_numbertxt) is “1”, the data uploaded will have `meter_id=1.3`). This must be set when initializing a new Pi.
+This file contains the aforementioned predefined ID number. This is used when uploading data in order to give the right label to a sensor (if the sensor is #3, and the contents of `id_number.txt` is “1”, the data uploaded will have `meter_id=1.3`). This must be set when initializing a new Pi.
 
 ## networks/interfaces
 Beware. Be very careful doing anything in this file. The precise configuration of everything here took weeks of frustrating work. I would not recommend changing anything unless absolutely necessary, and certainly keep a backup of anything you change. This file dictates which network services are used. In our case, wlan0 and wlan1 are used, and the file [/etc/wpa_supplicant/wpa_supplicant.conf](#wpa_supplicantwpa_supplicantconf) is specified for this service.
