@@ -1,5 +1,8 @@
 Pages will be listed alphabetically, and include a brief description of their purpose and other relevant information.
 
+Directory:
+[chart_data.php](https://github.com/dparso/WATTcher/wiki/Server-Files/#chart_data.php)
+
 # chart_data.php
 This page is responsible for fetching the data used by FusionCharts, the software we use to render data on `my_devices.php`. After inputting SQL queries to get data for each device using the specified time interval, it formats data for JSON. This data is used by `charts/js/app.js` (this is the only FusionCharts file we interact with directly) for rendering. 
 
