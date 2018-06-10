@@ -1,7 +1,7 @@
 A note on network configuration: the Pi is very customizable. There are thousands of options and configurations, especially when it comes to network configuration. There are several files that are key to maintaining proper network behaviour. These are:
 `/usr/local/bin/hostapdstart`, `/etc/network/interfaces`, `/etc/hostapd.conf`, and `/etc/dnsmasq.conf`. These all work together in a very fragile manner to get the desired network behaviour like allowing connections in Host Mode and then being able to connect to external networks in Client Mode. The precise configuration of these files is exactly what stops me from being able to easily switch modes without a reboot. A lot of work goes on behind the scenes in a reboot that make things work after an rc.local file switch that I’m not able to replicate without rebooting. The point is, changing any of these files can have drastic effects on the cooperation of all of them, and ruin the network configuration of the Pi. Modify them at your own risk. You have been warned.
 
-# /var/www/html
+# /var/www/html/
 This is the center of operation of Pi files. The only files that really need to be in this directory are those relating to its Apache webpage, like `index.php`. The rest are important files kept here for the sake of consolidation.
 
 ## addNode.sh
@@ -11,7 +11,7 @@ This is just a short intermediate script that runs the [addDevice](#adddevice) s
 This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like [readdata.sh](#readdatash) and [fastCheck.sh](#fastchecksh) to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
 
 ## clientmode.sh
-One of the two mode-switching scripts. Effectively, the only thing distinguishing which mode the Pi is in is which version of [/etc/rc.local](#rclocal) it’s running (whether or not `hostapd` is started). `clientmode.sh` first writes an entry to the [wpa_supplicant.conf](#wpa_supplicantconf) file, if applicable, then overwrites the current version of `rc.local`, creates the file [clientFlag.txt](#clientflagtxt), saves the current `wpa_supplicant.conf`, and reboots the Pi. We’d love to be able to do this without rebooting, as the Raspberry Pi Zero has a long reboot (30 seconds - 1 minute).
+One of the two mode-switching scripts. Effectively, the only thing distinguishing which mode the Pi is in is which version of [/etc/rc.local](#rclocal) it’s running (whether or not `hostapd` is started). `clientmode.sh` first writes an entry to the [wpa_supplicant.conf](#wpa_supplicantwpa_supplicantconf) file, if applicable, then overwrites the current version of `rc.local`, creates the file [clientFlag.txt](#clientflagtxt), saves the current `wpa_supplicant.conf`, and reboots the Pi. We’d love to be able to do this without rebooting, as the Raspberry Pi Zero has a long reboot (30 seconds - 1 minute).
 
 ## command_num.txt
 This file holds a single number that represents the number of the latest command it executed. Any command with equal or lower number will not be executed.
@@ -35,7 +35,7 @@ This script implements a faster version of the cron task of executing [command.p
 Similarly to above, this script provides a faster execution of the [senddata.sh](#senddatash) file than cron can provide. Useful for live demonstrations.
 
 ## hostmode.sh
-The second mode-switching script. Deletes [clientFlag.txt](#clientflagtxt), swaps the [rc.local](#rclocal) versions, swaps [wpa_supplicant.conf](#wpa_supplicantconf) versions (only if the current version has an entry, defined as having file length greater than 4), and reboots. Again, it would be nice to be able to handle this without rebooting.
+The second mode-switching script. Deletes [clientFlag.txt](#clientflagtxt), swaps the [rc.local](#rclocal) versions, swaps [wpa_supplicant.conf](#wpa_supplicantwpa_supplicantconf) versions (only if the current version has an entry, defined as having file length greater than 4), and reboots. Again, it would be nice to be able to handle this without rebooting.
 
 ## index.php
 Defines the Pi’s Apache setup page. Responsible mainly for retrieving Wi-Fi credentials. This is handled by running [welcome_get.php](#welcome_getphp) on form submission. Also important is adding a sensor, though we’ll be sending out WATTchers with one sensor configured, and hopefully we can figure out how to add more from the website rather than requiring the Pi to go back into Host Mode. For now, though, it handles this asynchronously by executing [addNode.sh](#addnodesh) in the background, then continually checking the contents of [status.txt](#statustxt) for whether the Z-Stick is ready to receive a connection.
@@ -58,7 +58,7 @@ Feel free to clean up this file. Sorry about all those dead lines. Really all th
 ## wrapper.c
 Uses the Unix method `setuid(0)` to allow `clientmode.sh` to run as root instead of apache (or www-data, whichever it is). The rest of this file is simply getting the command-line arguments and passing them to `clientmode.sh`. See `/var/www/html/README` for more information, and how to recompile wrapper.c.
 
-# /home/pi/Desktop/python-openzwave/meter-read
+# /home/pi/Desktop/python-openzwave/meter-read/
 This folder contains files that need access to the OpenZWave library and work directly with the Z-Stick.
 
 ## addDevice
@@ -79,7 +79,7 @@ A wrapper script for `zwread.py`. Run by [/var/www/html/readdata.sh](#readdatash
 ## zwread.py
 More Python. Again, the important part happens later on, once Python has established the network. Line 124 begins the querying of nodes in the network. It repeatedly queries each node and outputs a line in a format that `zwmeter` will recognize. It uses the `get_sensors()` method to read the values from the Monoprice sensor (it has readings like Wattage, Voltage, Current, etc.). The sensor has lots of useful methods that might be useful. You can either print these directly using the line that’s commented out (`pprint(dir(network.nodes[node]))`), or read through the very extensive Python documentation/source files at `/home/pi/Desktop/python-openzwave/src-api/openzwave/`, particularly `node.py`.
 
-# /etc
+# /etc/
 This folder contains a few scattered-but-important files.
 
 ## checknetwork.sh
@@ -95,7 +95,7 @@ Careful changing anything here. This file configures the hostapd service, which 
 This file contains the aforementioned predefined ID number. This is used when uploading data in order to give the right label to a sensor (if the sensor is #3, and the contents of [id_number.txt](#id_numbertxt) is “1”, the data uploaded will have `meter_id=1.3`). This must be set when initializing a new Pi.
 
 ## networks/interfaces
-Beware. Be very careful doing anything in this file. The precise configuration of everything here took weeks of frustrating work. I would not recommend changing anything unless absolutely necessary, and certainly keep a backup of anything you change. This file dictates which network services are used. In our case, wlan0 and wlan1 are used, and the file [/etc/wpa_supplicant/wpa_supplicant.conf](#wpa_supplicantconf) is specified for this service.
+Beware. Be very careful doing anything in this file. The precise configuration of everything here took weeks of frustrating work. I would not recommend changing anything unless absolutely necessary, and certainly keep a backup of anything you change. This file dictates which network services are used. In our case, wlan0 and wlan1 are used, and the file [/etc/wpa_supplicant/wpa_supplicant.conf](#wpa_supplicantwpa_supplicantconf) is specified for this service.
 
 ## rc.local
 This is just a file that gets run on boot (and other times, but that’s not important). Its purpose here is very important: determining which mode the Pi starts in. For this purpose, two variants are stored: `rc.local.client` and `rc.local.host`. The former does nothing, while the latter starts the hostapd daemon that’s responsible for supporting connections to the Apache webpage (note that it’s unclear whether line 21 does anything, but I had some trouble at some point of conflicting interests with supporting the Wi-Fi access point or trying to connect to another network. I solved that more absolutely by just removing entries from `wpa_supplicant.conf` in Host Mode). Be careful what goes into this file, as it is run as root.
@@ -103,7 +103,7 @@ This is just a file that gets run on boot (and other times, but that’s not imp
 ## serial.txt
 Contains the result of [checkserial.sh](#checkserialsh).
 
-## wpa_files
+## wpa_files/
 Custom directory that contains a template for `wpa_supplicant.conf` for a Bowdoin connection (replace identity and password with new valid entries). During mode switches, the current version of `wpa_supplicant.conf` is stored in `wpa_supplicant.conf.copy`, and a blank copy is written during Host Mode. This prevents the Pi from finding any connections in Host Mode that could disrupt its access point behaviour.
 
 ## wpa_supplicant/wpa_supplicant.conf
