@@ -92,7 +92,7 @@ As a result of the rudimentary socket code, we also get a PHP warning in the out
 Note that it's also worth clearing this file every once in a while, as it's a log, so it stores all previous entries and can get quite large.
 
 # software
-This folder has its own section [here](#wattcher-control).
+This folder has its own section [here](/wiki#wattcher-control).
 
 # sqlconnect.php
 This is the script that takes data from [data.txt](#datatxt), parses it to get the fields for the SQL database, and inserts them into the SQL table Data. Essentially, it reads the file line by line, uses the handy PHP function `parse_str`. Lines in `data.txt` are formatted as follows: `meter_id=x&value=y&timestamp=z`. In this way, we can use `parse_str` to easily access fields in lines simply by calling `$output['fieldName']` for fieldName like value or timestamp. These are used for columns in the SQL insertions.
