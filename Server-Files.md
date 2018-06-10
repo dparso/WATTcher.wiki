@@ -23,12 +23,14 @@ This is the directory provided by the FusionCharts starter kit. As stated, the o
 # connected.php
 This file is under construction. The hope is that we can merge the setup page of the Pi into a file here on the server.
 
-
-# index.html
-This is the home page of the website. All the html pages use a template from `https://www.w3schools.com/w3css/w3css_templates.asp`. This page doesn't perform any significant functions other than directing users to the setup and device pages.
-
 # data.txt
 The intermediate file for data entering the server. Lines of data are appended here by [listen.php](#listenphp), and read/removed by [sqlconnect.php](#sqlconnectphp).
 
 # device_setup.php
-One of the main website pages; users are directed here from the [home page](#indexhtml)
+One of the main website pages; users are directed here from the [home page](#indexhtml). The main purpose is providing the 3 primary setup steps. Directs users to the Pi's webpage.
+
+# edit_device.php
+Under construction. Ideally, users should have transparent control over the sensors connected to particular WATTchers. We'd like them to be able to add a new device (described more in [Future Work & To Do](Future-Plans-&-To-Do)
+
+# index.html
+This is the home page of the website. All the html pages use a template from `https://www.w3schools.com/w3css/w3css_templates.asp`. This page doesn't perform any significant functions other than directing users to the setup and device pages.
