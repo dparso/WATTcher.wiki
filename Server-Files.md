@@ -1,8 +1,24 @@
-Pages will be listed alphabetically, and include a brief description of their purpose and other relevant information.
+Pages will be listed alphabetically, and include a brief description of their purpose and other relevant information. Files not included aren't relevant to the function of the server, and can be ignored.
 
 Directory:
 
 [chart_data.php](#chart_dataphp)
+[charts](#charts)
+[connected.php](#connectedphp)
+[data.txt](#datatxt)
+[device_setup.php](#device_setupphp)
+[edit_device.php](#edit_devicephp)
+[index.html](#indexhtml)
+[listen.php](#listenphp)
+[monitor_status.txt](#monitor_statustxt)
+[monitor_output.php](#monitor_outputphp)
+[my_devices.php](#my_devicesphp)
+[old_files](#old_files)
+[output.txt](#outputtxt)
+[software](#software)
+[sqlconnect.php](#sqlconnectphp)
+[support.html](#supporthtml)
+[tables.php](#tablesphp)
 
 # chart_data.php
 This page is responsible for fetching the data used by FusionCharts, the software we use to render data on `my_devices.php`. After inputting SQL queries to get data for each device using the specified time interval, it formats data for JSON. This data is used by `charts/js/app.js` (this is the only FusionCharts file we interact with directly) for rendering. 
