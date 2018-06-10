@@ -21,7 +21,7 @@ This is the directory provided by the FusionCharts starter kit. As stated, the o
 ***
 
 # connected.php
-This file is under construction. The hope is that 
+This file is under construction. The hope is that we can merge the setup page of the Pi into a file here on the server.
 
 
 # index.html
