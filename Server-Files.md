@@ -30,7 +30,17 @@ The intermediate file for data entering the server. Lines of data are appended h
 One of the main website pages; users are directed here from the [home page](#indexhtml). The main purpose is providing the 3 primary setup steps. Directs users to the Pi's webpage.
 
 # edit_device.php
-Under construction. Ideally, users should have transparent control over the sensors connected to particular WATTchers. We'd like them to be able to add a new device (described more in [Future Work & To Do](Future-Plans-&-To-Do)
+Under construction. Ideally, users should have transparent control over the sensors connected to particular WATTchers. We'd like them to be able to add a new device (described more in [Future Plans & To Do](Future-Plans-&-To-Do)) and remove existing ones, and generally give a more personal interface for device control (including name changing, which is presently open to the public).
 
 # index.html
 This is the home page of the website. All the html pages use a template from `https://www.w3schools.com/w3css/w3css_templates.asp`. This page doesn't perform any significant functions other than directing users to the setup and device pages.
+
+# listen.php
+One of the most important server files. Provides socket control in order to receive data transmissions from WATTchers. Reads data entries into `data.txt`, then runs [sqlconnect.php](#sqlconnectphp) to upload the data. Currently, the socket code is pretty rudimentary, and can certainly be optimized. One is the backlog of the PHP function `socket_listen`. If many more WATTchers are deployed, we may end up having issues with dropping connections if too many WATTchers try to upload at once. Another thing is a workaround currently employed here, which is buffer size. The uploads from WATTchers are too large to be handled all at once, so instead the script takes entries line by line, appending lines to `data.txt` as they come in. This is due to the length parameter of `socket_read`, which doesn't seem to allow greater than 2048. This is potentially slowing things down. We've yet to encounter any data loss, other than the strange phenomenon where data stops transmitting randomly every other week or so, and requires a restart of the script. The reason for this is unknown.
+
+# monitor_status.txt
+See [monitor_output.php](#monitor_outputphp).
+
+# monitor_output.php
+Hello
+
