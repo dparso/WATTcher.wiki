@@ -5,4 +5,6 @@ This repository contains important files related to the WATTcher project. Curren
 # WATTcher Control
 The server acts as a control center for WATTchers. The files in `software/` are the ones used by Pi's. Each Pi has a script in its cron file that `curl`'s the file `software/command.txt`. the other files, like checknetwork.txt, are the working versions of Pi files. If you want to update a file on the deployed Pi's, add a line to `software/command.txt` following this format:
 `1 * /bin/bash /var/www/html/copy_file.sh file_name.txt /dest/to/file.php`
-This means your command is number 1, the target is all Pi's (*), and the file executed is `/var/www/html/copy_file.sh`. This file takes two arguments: the file to copy from the server directory, and the file to overwrite in the Pi's own filesystem.
+This means your command is number 1, the target is all Pi's (*), and the file executed is `/var/www/html/copy_file.sh`. This script takes two arguments: the file to copy from the server directory, and the file to overwrite in the Pi's own filesystem.
+
+Remember to always use 
