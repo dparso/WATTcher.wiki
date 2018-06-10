@@ -5,7 +5,7 @@ A note on network configuration: the Pi is very customizable. There are thousand
 This is the center of operation of Pi files. The only files that really need to be in this directory are those relating to its Apache webpage, like `index.php`. The rest are important files kept here for the sake of consolidation.
 
 ## addNode.sh
-This is just a short intermediate script that runs the [addDevice](#adddevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website). The output of `addDevice` is stored in [result.txt](#result.txt), which is very important for the setup phase.
+This is just a short intermediate script that runs the [addDevice](#adddevice) script with the given argument. The argument is the name of the device, which is no longer relevant (since labels are given on the website). The output of `addDevice` is stored in [result.txt](#resulttxt), which is very important for the setup phase.
 
 ## clientFlag.txt
 This file simply serves as a flag to indicate whether the Pi is in Client or Host Mode. It’s used in scripts like `readdata.sh` and `fastCheck.sh` to only execute certain functions in client mode (for example, data uploading can’t happen in Host Mode).
