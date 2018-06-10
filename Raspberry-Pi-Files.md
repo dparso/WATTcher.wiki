@@ -17,7 +17,7 @@ One of the two mode-switching scripts. Effectively, the only thing distinguishin
 This file holds a single number that represents the number of the latest command it executed. Any command with equal or lower number will not be executed.
 
 ## command.php
-This script gets the contents of the server’s [command.txt](../wiki/Server-Files/commandtxt), and parses it line by line for viable commands. It executes a command if and only if its number is greater than the contents of `command_num.txt`, and the target is either the Pi’s ID number (defined in [id_number.txt](#id_numbertxt)) or *. It then executes the command immediately, and updates `command_num.txt` to the number of that command. These commands are all executed as root to ensure we have full control.
+This script gets the contents of the server’s [command.txt](../wiki/Server-Files#commandtxt), and parses it line by line for viable commands. It executes a command if and only if its number is greater than the contents of `command_num.txt`, and the target is either the Pi’s ID number (defined in [id_number.txt](#id_numbertxt)) or *. It then executes the command immediately, and updates `command_num.txt` to the number of that command. These commands are all executed as root to ensure we have full control.
 
 ## connect.php
 Sends data to server sockets. Reads file line by line, uploading each individually to the socket at port 8089 of turing.bowdoin.edu. It then wipes the file.
