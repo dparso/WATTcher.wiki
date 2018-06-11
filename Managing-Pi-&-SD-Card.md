@@ -41,4 +41,6 @@ Don't forget to write "rdisk" instead of just "disk". This speeds up the process
 ## Writing an SD Card Image
 This process is more or less the same as above, with a few differences. Steps 1 and 2 are the same, so we'll start with 3. Note that here, the SD card you're finding is NOT the source, but rather the new card you'll be writing to. Whatever is on this card will be gone afterwards, so make sure you're confident. You should be writing from one of the `.dmg` files you saved during the _Copying an SD Card_ step.
 3. Unmount the SD card. This is done with the command `$diskutil unmountDisk /dev/rdisk2`.
-4. Write to your new SD card.
+4. Write to your new SD card. We'll use the same `dd` command as above, but here the arguments will be swapped. The `/dev/rdiskX` will be the target, not the input. Run this: `$sudo dd if=/path/to/raspberrypi.dmg of=/dev/rdiskX bs=5m`. Unfortunately, this process takes significantly longer, typically around the range of 25-40 minutes. Go outside.
+
+If you're interested, these steps are adapted from [this original article](https://computers.tutsplus.com/articles/how-to-clone-raspberry-pi-sd-cards-using-the-command-line-in-os-x--mac-59911).
