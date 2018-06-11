@@ -2,7 +2,7 @@ This section details some of the ideas and changes to think about going forward.
 
 Switch between Host and Client Mode without rebooting.
 
-Allow adding a sensor to a WATTcher without swapping modes. This means it could be done from the server on the click of a button. This can be implemented currently just by appending a line to `command.txt` for a particular WATTcher to run the [addNode.sh](Raspberry-Pi-Files#addnodesh)
+Allow adding a sensor to a WATTcher without swapping modes. This means it could be done from the server on the click of a button. This can be implemented currently just by appending a line to `command.txt` for a particular WATTcher to run the [addNode.sh](Raspberry-Pi-Files#addnodesh) file. The trouble with this is that the user would get no feedback about when the WATTcher ran the command (unless To-Do #EDIT THIS is implemented)
 
 Connecting to a Pi in Client Mode seems to work if we have its IP address. So, once a Pi has connected, have it tell the server what its IP address is. This can be done via the sockets already in place. Then each message to a socket can have unique identifiers that distinguish what the message will be (e.g., "DATA" or "IP", then the server knows how to interpret the message). With all the IP addresses, the server can directly access a particular Pi whenever it wants. This could be a huge improvement over the Command functionality, but also suffers from a few drawbacks: first, it means that if the Pi isn't available, nothing will happen, whereas the Command file holds commands indefinitely for the Pi to execute whenever it wants. Second, we'll need to keep track of the Pi's IP address, as that could change with network changes. Have the Pi update the server whenever its IP address changes.
 
