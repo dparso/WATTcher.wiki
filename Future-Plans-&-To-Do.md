@@ -2,7 +2,7 @@ This section details some of the ideas and changes to think about going forward.
 
 # Very Important
 
-1. Switch between Host and Client Mode without rebooting. This means the user only has to wait for the Pi to boot once, which is when they first plug it in. Given that booting takes almost a minute, this would be great.
+1. Switch between Host and Client Mode without rebooting. This means the user only has to wait for the Pi to boot once, which is when they first plug it in. Given that booting takes almost a minute, this would be great. The reason this isn't currently in place is that the network configuration just doesn't work if you try not rebooting. I don't know what commands need to be run to "refresh" the network configuration, and rebooting does the job. It shouldn't be impossible.
 
 2. Allow adding a sensor to a WATTcher without swapping modes. This means it could be done from the server on the click of a button. This can be implemented currently just by appending a line to `command.txt` for a particular WATTcher to run the [addNode.sh](Raspberry-Pi-Files#addnodesh) file. The trouble with this is that the user would get no feedback about when the WATTcher ran the command (unless To-Do 6. is implemented), so one could easily miss the window of time to triple-tap the sensor. To-Do 3. could make this viable.
 
