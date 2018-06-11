@@ -1,4 +1,4 @@
-This section details some of the ideas and changes to think about going forward. They're listed roughly by order of priority.
+This page details some of the ideas and changes to think about going forward. They're listed roughly by order of priority.
 
 # Very Important
 
