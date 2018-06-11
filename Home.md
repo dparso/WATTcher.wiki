@@ -4,6 +4,10 @@ This repository contains important files related to the WATTcher project. Curren
 
 There are several pages detailing the purposes of various important files. Files will be listed alphabetically, and include a brief description of their purpose and other relevant information. Files not included either aren't relevant to the function of the server (and can be ignored) or don't require interaction (and should be ignored). You may come across files with very important-sounding names like "stuff.txt" or "test.php". You may almost certainly delete these. If you come across a file that seems to perform a function but is not listed here, it's probably because it's useless or redundant (for example, `/var/www/html/runAddDevice.php`, which was intended to replace something in `welcome_get.php`, but failed and was never deleted), but on the off chance that I forgot to list it, contact me (dylan.parsons1@gmail.com) before removing it. Also keep in mind that removing a file on one Pi won't affect any of the others, unless you include that change in the working SD card version for future Pi's or run a file on the server telling Pi's to delete it across the board. If you want to check quickly if `foo.txt` is used, you can run `$grep -rnw foo.txt /target/directory` to see if it shows up somewhere. That'll tell you definitely if it is, but not if it isn't, as it might be used somewhere else.
 
+# Broad Advice
+1. Be careful of renaming files. You never know what file in some distant directory relies on the file being a particular name; you may inadvertently break something by renaming a file and not find out until days later.
+
+
 # WATTcher Control
 The server acts as a control center for WATTchers. The files in `software/` are the ones used by Pi's. Each Pi has a script in its cron file that `curl`'s the file `software/command.txt`. the other files, like checknetwork.txt, are the working versions of Pi files. If you want to update a file on the deployed Pi's, add a line to `software/command.txt` following this format:
 `1 * /bin/bash /var/www/html/copy_file.sh file_name.txt /dest/to/file.php`
