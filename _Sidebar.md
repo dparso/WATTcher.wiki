@@ -8,4 +8,6 @@
 
 [Server Files](Server-Files)
 
+[Data Storage & SQL](Data-Storage-&-SQL)
+
 [Future Plans & To Do](Future-Plans-&-To-Do)
