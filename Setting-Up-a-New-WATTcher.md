@@ -11,7 +11,7 @@ This page details the steps required to go from spare materials to functioning W
 
 *If the Z-Stick is not brand new, you must reset it before using it. Failing to do this can result in mismatched sensor IDs in the Z-Wave network and undesired behaviour from the Z-Stick (such as reporting ghost values from sensors it used to be connected to).
 
-**Note that this converter must be able to properly transfer power from the Pi to the Z-Stick. You can test this by plugging in the Z-Stick to the Pi and seeing if the Pi reboots. You can then run `$ls /dev/ttyACM*` and see if `/dev/ttyACM0` or `/dev/ttyACM1` are present. If not, the converter won't work. I recommend sticking with the one that the WATTchers currently use. You can find them [here](https://www.amazon.com/gp/product/B01HYJLZH6/ref=oh_aui_detailpage_o07_s00?ie=UTF8&psc=1), or by name: _LoveRPi MicroUSB to USB 4 Port Black OTG Hub for Raspberry Pi Zero_.
+**Note that this converter must be able to properly transfer power from the Pi to the Z-Stick. You can test this by plugging in the Z-Stick to the Pi and seeing if the Pi reboots. You can then run `$ls /dev/ttyACM*` and see if `/dev/ttyACM0` or `/dev/ttyACM1` is present. If not, the converter won't work. I recommend sticking with the one that the WATTchers currently use. You can find them [here](https://www.amazon.com/gp/product/B01HYJLZH6/ref=oh_aui_detailpage_o07_s00?ie=UTF8&psc=1), or by name: _LoveRPi MicroUSB to USB 4 Port Black OTG Hub for Raspberry Pi Zero_.
 
 ## Secondary Materials
 * A machine which has: access to a working copy of the current SD card image; an SD card slot. You must be able to run commands as root on this machine.
