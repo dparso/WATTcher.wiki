@@ -36,7 +36,7 @@ This page details some of the ideas and changes to think about going forward. Th
 
 15. Broaden the functionality of the checknetwork protocol. This is essentially anything that makes the Pi reboot to Host Mode if it suspects something has gone wrong. One way of going about this is what `checknetwork.sh` already does, which is checking network connection. Another way could be to keep track of failed data transmissions to the server, and reboot after a certain number of consecutive failed transmissions.
 
-16. Support Z-Stick resets. This can be done directly through Python code or indirectly through the ControlPanel folder located at the Pi's `/home/pi/Desktop/ControlPanel/open-zwave-control-panel`. Here, run `$./ozwcp`. Check the output to see which port it's using (usually 8090), then go to raspberrypi.local:8090 to find the control panel. You can reset the controller (Z-Stick) from there.
+16. Support Z-Stick resets. This can be done directly through Python code or indirectly through the ControlPanel folder located at the Pi's `/home/pi/Desktop/ControlPanel/open-zwave-control-panel`. Here, run `$./ozwcp`. Check the output to see which port it's using (usually 8090), then go to raspberrypi.local:8090 to find the control panel. You can reset the controller (Z-Stick) from there (note that you can reset a Z-Stick manually by pressing a pen into the back button for 20 seconds, but we're talking remotely).
 
 17. Customize a WATTcher's network name to match its ID number (i.e., WATTcher 5 broadcasts network "WATTcher5"). Helps distinguish between multiple networks, even though that wouldn't come up often.
 
