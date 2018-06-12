@@ -6,6 +6,7 @@ There are several pages detailing the purposes of various important files. Files
 
 # Broad Advice
 1. Be careful of renaming files. You never know what file in some distant directory relies on the file being a particular name; you may inadvertently break something by renaming a file and not find out until days later.
+2. If you find anything wrong with this or it needs to be changed/updated with the times, let me know! You can email me at `dylan.parsons1@gmail.com` and can request permission to edit the Wiki as well.
 
 
 # WATTcher Control
