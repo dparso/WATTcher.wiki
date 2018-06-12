@@ -26,17 +26,15 @@ This page details the steps required to go from spare materials to functioning W
 2. Drill a hole in the plastic case big enough to fit the head of the power adapter. See existing WATTchers for a size estimate. Be careful.
 3. Link the Z-Stick and sensor. Make sure both are reset. You can reset the Z-Stick manually by pressing a pen/pencil tip into the small opening on the underside of the Z-Stick for 20+ seconds (read the instructions that come in the Z-Stick case for specifics). You can reset the sensor by plugging it in, and holding the top button for 20+ seconds, until it blinks solidly. Note that if you hold it down and it simply flashes for a few seconds, it's already reset. Once both are reset, plug the sensor in, tap the Z-Stick front button so that it blinks blue slowly, then triple-tap the sensor's button. The Z-Stick should flash blue quickly. Again, see the Z-Stick instructions paper for this.
 4. On the new SD card, edit `/etc/id_number` to be the number of the new WATTcher. Make sure that `/home/pi/Desktop/python-openzwave/meter-read/data.txt` is empty to avoid accidentally uploading duplicate entries (in fact, you should make sure it's empty on the version you're copying to avoid this altogether).
-5. Assemble the parts. 
+5. Decide whether your new WATTcher will start in Client Mode or Host Mode. Choose the former if the WATTcher will be deployed to Bowdoin's campus and will _not_ need any new network information. Choose Host Mode otherwise. Run `$/bin/bash /var/www/html/clientmode.sh` (or `hostmode.sh`) to change modes.
+6. Assemble the parts. 
 
-     5a. Put the SD card into the Raspberry Pi
+     6a. Put the SD card into the Raspberry Pi
 
-     5b. Insert the Z-Stick into the USB hub
+     6b. Insert the Z-Stick into the USB hub
 
-     5c. Connect the USB hub to the Raspberry Pi
+     6c. Connect the USB hub to the Raspberry Pi
 
-     5d. Weave the power converter through the hole in the plastic case, then plug it into the Raspberry Pi (**important**: make sure that the power cord goes into the slot marked "Power", and the USB goes into the slot marked "USB". They're right next to each other, but don't swap them).
-     5e. Fit everything into the plastic case. Open up an existing WATTcher to see how they fit together. Close and screw shut the plastic case.
-6. Label the WATTcher "X" and the sensor "X.2", assuming the sensor is the only one you connected. X is the lowest unused ID number for a new WATTcher.
-
-
-
+     6d. Weave the power converter through the hole in the plastic case, then plug it into the Raspberry Pi (**important**: make sure that the power cord goes into the slot marked "Power", and the USB goes into the slot marked "USB". They're right next to each other, but don't swap them).
+     6e. Fit everything into the plastic case. Open up an existing WATTcher to see how they fit together. Close and screw shut the plastic case.
+7. Label the WATTcher "X" and the sensor "X.2", assuming the sensor is the only one you connected. X is the lowest unused ID number for a new WATTcher.
