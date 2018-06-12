@@ -6,7 +6,9 @@ There are several pages detailing the purposes of various important files. Files
 
 # Broad Advice
 1. Be careful of renaming files. You never know what file in some distant directory relies on the file being a particular name; you may inadvertently break something by renaming a file and not find out until days later.
-2. If you find anything wrong with this or it needs to be changed/updated with the times, let me know! You can email me at `dylan.parsons1@gmail.com` and can request permission to edit the Wiki as well.
+1. Keep track of your changes, especially the files you edit. Just keep a document or note of things you change. This can be extremely useful later on, whether for undoing changes, making the same changes to all the SD cards, or even in my case of remembering which files to include in the file description pages. You might forget a file is important and fail to include it in something important (like copying important files to a smaller SD card).
+1. Avoid having too many versions of an SD card floating around. It's tough to keep track of them all, and you don't want to lose changes or have any inconsistencies among the deployed SD cards.
+1. If you find anything wrong with this or it needs to be changed/updated with the times, let me know! You can email me at `dylan.parsons1@gmail.com` and can request permission to edit the Wiki as well.
 
 
 # WATTcher Control
