@@ -38,3 +38,4 @@ This page details the steps required to go from spare materials to functioning W
      6d. Weave the power converter through the hole in the plastic case, then plug it into the Raspberry Pi (**important**: make sure that the power cord goes into the slot marked "Power", and the USB goes into the slot marked "USB". They're right next to each other, but don't swap them).
      6e. Fit everything into the plastic case. Open up an existing WATTcher to see how they fit together. Close and screw shut the plastic case.
 7. Label the WATTcher "X" and the sensor "X.2", assuming the sensor is the only one you connected. X is the lowest unused ID number for a new WATTcher.
+8. Done! If your WATTcher is in Client Mode, it'll start uploading data from the connected sensor right away. Otherwise, you can bring it to wherever you like and go through the setup phase to put it into Client Mode.
