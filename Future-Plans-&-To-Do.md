@@ -66,4 +66,4 @@ This page details some of the ideas and changes to think about going forward. Th
 
 29. Allow user customization of the charts. For example, toggling label display, zooming in, etc.
 
-30. Find a better way to write these To-Do's so that you don't have to go down the list updating numbers every time you insert a new one.
+30. Find a better way to write these To-Do's so that you don't have to go down the list updating numbers every time you insert a new one. _Never mind. The Wiki does this for you._
