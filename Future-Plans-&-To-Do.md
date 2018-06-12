@@ -42,27 +42,28 @@ This page details some of the ideas and changes to think about going forward. Th
 
 18. Allow `command.txt` to target a list of Pi's, rather than either 1 or all. This isn't incredibly useful, as you could just implement this as several copies of the same command to different Pi's. Small optimization.
 
+19. Move filesystem to 16gb (or smaller) SD card. This would save money (much cheaper to buy 16gb), time (much faster to write & copy SD card images), and be better all around. I had trouble doing this in the past, but it _could_ work to use [this method](Managing-Pi-&-SD-Card#sd-card-edit) to simply move the files to a smaller SD card. I believe some of the files are hardware specific, so things ended up breaking when I tried this. There's some potential in attempting to shrink the partition size, but I had little success when I tried this as well. Obviously, it's possible.
 
 # If You're Bored
 
-19. During the cascade of code in boot, you may notice a line that says something like "dnsmasq FAILED". dnsmasq is an important service that helps configure the network on the Pi, and something I spent a very long time working with. It's somewhat troubling that this line indicates its failure. However, it's clearly working fine. If it ain't broke... still, it may indicate a vulnerability/potential for failure in some special case. If you're experienced in working with Linux network configuration, take a look at the files I warn against [here](Raspberry-Pi-Files).
+20. During the cascade of code in boot, you may notice a line that says something like "dnsmasq FAILED". dnsmasq is an important service that helps configure the network on the Pi, and something I spent a very long time working with. It's somewhat troubling that this line indicates its failure. However, it's clearly working fine. If it ain't broke... still, it may indicate a vulnerability/potential for failure in some special case. If you're experienced in working with Linux network configuration, take a look at the files I warn against [here](Raspberry-Pi-Files).
 
-20. Clean up directories. `public_html/`, among others, is a mess. There's lots of useless files, and things could likely be organized better. The Pi's filesystem is also rife with dead code, old test files, etc. Sorry about that.
+21. Clean up directories. `public_html/`, among others, is a mess. There's lots of useless files, and things could likely be organized better. The Pi's filesystem is also rife with dead code, old test files, etc. Sorry about that.
 
-21. Allow multiple network entries to the Pi in the setup phase before rebooting.
+22. Allow multiple network entries to the Pi in the setup phase before rebooting.
 
-22. Deal with duplicate network names. For example, this might occur if a user already entered a network, but its password was wrong or has changed. I don't know how the Pi deals with this; it might go down the list attempting connections, in which case this wouldn't matter. But if it gets stuck on the first entry with a name of a real network, we might run into trouble. Could handle this by overwriting the existing entry.
+23. Deal with duplicate network names. For example, this might occur if a user already entered a network, but its password was wrong or has changed. I don't know how the Pi deals with this; it might go down the list attempting connections, in which case this wouldn't matter. But if it gets stuck on the first entry with a name of a real network, we might run into trouble. Could handle this by overwriting the existing entry.
 
-23. There are two files `OZW_Log.txt` and `OZW_Log.log` in `~/Desktop/python-openzwave/meter-read/`. They contain the output of the Python scripts, I believe `zwread.py`. They get quite large if untracked. Either clear these occasionally or find the line that writes to these files and remove it. It isn't used.
+24. There are two files `OZW_Log.txt` and `OZW_Log.log` in `~/Desktop/python-openzwave/meter-read/`. They contain the output of the Python scripts, I believe `zwread.py`. They get quite large if untracked. Either clear these occasionally or find the line that writes to these files and remove it. It isn't used.
 
-24. Change My Devices chart y axis to show cost (based on average cost of kWh) rather than Watts; more meaningful.
+25. Change My Devices chart y axis to show cost (based on average cost of kWh) rather than Watts; more meaningful.
 
-25. Tape over light on power adapters to be less intrusive.
+26. Tape over light on power adapters to be less intrusive.
 
-26. I installed something called homeassistant. I believe it's a large file. Could uninstall it for space if necessary. I tried using it to leverage its control over Z-Wave devices, to no avail.
+27. I installed something called homeassistant. I believe it's a large file. Could uninstall it for space if necessary. I tried using it to leverage its control over Z-Wave devices, to no avail.
 
-27. The website has some code to support display on phones, but it's not tailored well. I don't think the menu works properly. Easy enough to fix. Go to the top of any of the pages like `my_devices.php` and find the section "<-- Navbar on small screens -->" Just fix the links if they aren't working.
+28. The website has some code to support display on phones, but it's not tailored well. I don't think the menu works properly. Easy enough to fix. Go to the top of any of the pages like `my_devices.php` and find the section "<-- Navbar on small screens -->" Just fix the links if they aren't working.
 
-28. Allow user customization of the charts. For example, toggling label display, zooming in, etc.
+29. Allow user customization of the charts. For example, toggling label display, zooming in, etc.
 
-29. Find a better way to write these To-Do's so that you don't have to go down the list updating numbers every time you insert a new one.
+30. Find a better way to write these To-Do's so that you don't have to go down the list updating numbers every time you insert a new one.
